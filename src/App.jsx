@@ -1,5 +1,5 @@
 
-
+import User from "./User"
 function App() {
   const userData=[
     {
@@ -38,29 +38,15 @@ function App() {
   ]
   return(
     <div> 
-      <h1>loop in jsx with map fuction</h1>
-      <table border="1">
-        <thead>
-          <tr>
-            <th>id</th>
-            <th>name</th>
-            <th>age</th>
-            <th>email</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-          userData.map((user)=>(
-          <tr>
-            <th>{user.id}</th>
-            <th>{user.name}</th>
-            <th>{user.age}</th>
-            <th>{user.email}</th>
-          </tr>
-          )
-           )}
-          </tbody>
-      </table>
+      <h1>Reuse component in loop</h1>
+      {
+        userData.map((user)=>(
+          <div key ={user.id}>
+            <User Data={user}/>
+          </div>
+        ))
+      }
+      
     </div>
   )    
 
